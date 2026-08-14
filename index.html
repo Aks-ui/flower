@@ -7,14 +7,6 @@
 <meta name="description" content="A rose that grows a little every time you water it.">
 <meta name="theme-color" content="#150A1B">
 <style>
-/* ============================================================
-   THE ROSE THAT WAITS
-   A single rose, grown by hand.
-   ------------------------------------------------------------
-   To personalise: open the <script> at the bottom of this file
-   and edit the LETTER block. Or just add ?for=Name&from=Name
-   to the end of the web address.
-   ============================================================ */
 
 :root{
   /* ground */
@@ -35,7 +27,7 @@
   --leaf:       #4E7A5C;
   --leaf-lit:   #7FA98A;
 
-  /* type — neutrals biased toward the rose, never grey */
+  /* type, neutrals biased toward the rose, never grey */
   --ink:        #F6E7EC;
   --ink-soft:   rgba(246,231,236,.62);
   --ink-faint:  rgba(246,231,236,.34);
@@ -50,7 +42,7 @@
 }
 
 *{ box-sizing:border-box; }
-/* svh, not vh: Safari's toolbar must never clip the water button */
+/* svh so the safari toolbar cant cut off the button */
 html,body{ height:100%; height:100svh; }
 body{
   margin:0;
@@ -63,7 +55,7 @@ body{
   touch-action:manipulation;
 }
 
-/* ---------- sky ---------- */
+/* sky */
 .sky,.dawn{ position:fixed; inset:0; }
 .sky{
   background:linear-gradient(180deg,#120817 0%,#200C29 30%,#3A1533 60%,#59203E 82%,#75294B 100%);
@@ -76,7 +68,7 @@ body{
 #sky-canvas,#fx-canvas{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
 #fx-canvas{ z-index:40; }
 
-/* ---------- stage ---------- */
+/* stage */
 .stage{
   position:relative; z-index:10;
   height:100%;
@@ -86,7 +78,7 @@ body{
   gap:8px;
 }
 
-/* ---------- header ---------- */
+/* header */
 header{ text-align:center; }
 .eyebrow{
   font-size:11px; letter-spacing:.34em; text-transform:uppercase;
@@ -105,10 +97,8 @@ h1{
 }
 h1 em{ font-style:italic; color:var(--blush); }
 
-/* ---------- the plant ---------- */
+/* the plant */
 .garden{ position:relative; min-height:0; }
-/* the rose, her can, her halo and her letter all live in one column so
-   they stay a composition instead of drifting apart on a wide screen */
 .plot{
   position:relative;
   height:100%;
@@ -127,7 +117,7 @@ h1 em{ font-style:italic; color:var(--blush); }
 }
 #plant{
   display:block;
-  width:100%; height:100%;   /* preserveAspectRatio does the fitting */
+  width:100%; height:100%;
   overflow:visible;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
@@ -140,7 +130,7 @@ h1 em{ font-style:italic; color:var(--blush); }
   50%    { transform:rotate(1.1deg); }
 }
 
-/* ---------- the whisper ---------- */
+/* the whisper */
 .whisper{
   position:absolute; left:50%; translate:-50% 0; top:8%;
   font-family:var(--display); font-style:italic;
@@ -159,7 +149,7 @@ h1 em{ font-style:italic; color:var(--blush); }
   100%{ opacity:0; transform:translateY(-24px); }
 }
 
-/* ---------- watering can ---------- */
+/* watering can */
 .can{
   position:absolute; left:-4%; top:14%;
   width:22%; min-width:64px; max-width:104px;
@@ -171,16 +161,13 @@ h1 em{ font-style:italic; color:var(--blush); }
 }
 body.pouring .can{ transform:rotate(-46deg) translate(6px,-4px); }
 
-/* ---------- dock ---------- */
+/* dock */
 .dock{
   position:relative; z-index:2;
   display:flex; flex-direction:column; align-items:center; gap:14px;
   padding-bottom:4px;
 }
-/* the pot and the dock share the bottom of the screen — this keeps the
-   labels legible over whatever is behind them at any stage of bloom */
-/* fixed, so it sits flush to the screen edges without adding scrollable
-   overflow the way a stretched absolute box does */
+/* dark fade so the labels stay readable over the pot */
 .dock::before{
   content:""; position:fixed; z-index:-1;
   left:0; right:0; bottom:0; height:230px;
@@ -255,7 +242,7 @@ body.pouring .can{ transform:rotate(-46deg) translate(6px,-4px); }
 }
 .footnote button:hover{ color:var(--blush); border-bottom-color:var(--blush); }
 
-/* ---------- the letter ---------- */
+/* the letter */
 .seal-wrap{
   position:absolute; right:-2%; top:12%;
   display:grid; place-items:center;
@@ -353,8 +340,7 @@ body.pouring .can{ transform:rotate(-46deg) translate(6px,-4px); }
   .can{ top:6%; }
 }
 
-/* A rotated phone has no vertical room for a stacked layout — the rose
-   would end up a sliver. Stand her beside the words instead. */
+/* sideways phone: put her next to the text instead of above it */
 @media (orientation:landscape) and (max-height:560px){
   .stage{
     grid-template-columns:1fr 1fr;
@@ -494,26 +480,22 @@ body.pouring .can{ transform:rotate(-46deg) translate(6px,-4px); }
 <p class="sr" id="live" aria-live="polite"></p>
 
 <script>
-/* ══════════════════════════════════════════════════════════════
-   EDIT ME — this is the part that's yours.
-   ══════════════════════════════════════════════════════════════ */
 const LETTER = {
   title: "I made you something that grows.",
   body: [
     "I wanted to give you flowers, but flowers wilt by Thursday and I needed something that wouldn't.",
-    "So this one lives here. Every time you come back and water her, she opens a little more — and she remembers you between visits. She'll be thirsty when you've been away. That's not a guilt trip. That's just how it works with roses, and with me.",
+    "So this one lives here. Every time you come back and water her, she opens a little more, and she remembers you between visits. She'll be thirsty when you've been away. That's not a guilt trip. That's just how it works with roses, and with me.",
     "You got her all the way open. That took coming back more than once."
   ],
   signOff: "yours, always"
 };
-/* You can also just add ?for=Her&from=You to the web address. */
-/* ══════════════════════════════════════════════════════════════ */
+/* or just add ?for=Name&from=Name to the link */
 
 const P = new URLSearchParams(location.search);
 const TO   = (P.get('for')  || '').trim().slice(0,24);
 const FROM = (P.get('from') || '').trim().slice(0,24);
 
-/* ---------- state ---------- */
+/* state */
 const KEY = 'rose.v1';
 const state = { bloom:0, water:.34, seen:0, opened:false, t:Date.now() };
 
@@ -523,7 +505,7 @@ try{
     const s = JSON.parse(raw);
     const hours = Math.max(0,(Date.now() - (s.t||Date.now()))/36e5);
     Object.assign(state, s);
-    // she gets thirsty while you're gone — but never dies. Never punish her.
+    // gets thirsty while youre away but never dies
     state.water = Math.max(.08, (s.water||0) - hours*0.055);
     state.t = Date.now();
   }
@@ -531,7 +513,7 @@ try{
 
 const save = () => { try{ state.t=Date.now(); localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} };
 
-/* ---------- elements ---------- */
+/* elements */
 const $ = id => document.getElementById(id);
 const elHead=$('head'), elStem=$('stem'), elLeaves=$('leaves'), elSoil=$('soil');
 const elWater=$('water'), elWhisper=$('whisper'), elFoot=$('foot'), elLive=$('live');
@@ -541,7 +523,7 @@ const root = document.documentElement;
 
 if(TO) $('who').textContent = TO;
 
-/* ---------- colour helpers ---------- */
+/* colour helpers */
 const hex2rgb = h => [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const mix = (a,b,t) => {
   const A=hex2rgb(a), B=hex2rgb(b);
@@ -553,16 +535,10 @@ const ease=t=>1-Math.pow(1-t,3);
 
 const ROSE_DEEP='#7E2244', ROSE='#D9557E', BLUSH='#F5B8C8', PALE='#FBDDE5';
 
-/* ══════════════════════════════════════════════════════════════
-   THE ROSE — built petal by petal, ring by ring.
-   Inner rings stay furled; outer rings unfurl as she blooms.
-   ══════════════════════════════════════════════════════════════ */
 const NS='http://www.w3.org/2000/svg';
 const el=(n,a={})=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
 
-/* A rose reads as a rose because of the dark furled core under pale open
-   outer petals. Inner rings stay deep burgundy and tight; outer rings go
-   pale and fall open. Everything below serves that one contrast. */
+/* inner rings dark + tight, outer rings pale + open */
 const RINGS=[
   { n:3, size:.30, out:.04, from:.26, span:.26, spin:0  },
   { n:4, size:.42, out:.12, from:.33, span:.28, spin:44 },
@@ -573,10 +549,10 @@ const RINGS=[
 ];
 const R = 72;
 
-/* stable pseudo-random, so every petal keeps its own character frame to frame */
+/* same random every frame so petals dont jitter around */
 const rnd = n => { const x=Math.sin(n*127.1)*43758.5453; return x-Math.floor(x); };
 
-/* base at (0,0), fanning up to a soft rounded crown */
+/* petal shape, base at 0,0 */
 function petalPath(w,h){
   return `M0 0`
     + ` C ${w*.98} ${-h*.24}, ${w*.90} ${-h*.78}, ${w*.34} ${-h*.96}`
@@ -586,14 +562,14 @@ function petalPath(w,h){
 
 const petals=[];
 (function buildRose(){
-  /* sepals first — they belong behind everything, only the tips peek out */
+  /* sepals go behind everything */
   for(let i=0;i<5;i++){
     const s=el('path',{d:petalPath(8,R*.34), fill:'url(#leafG)', opacity:'0'});
     elHead.appendChild(s);
     petals.push({node:s, sepal:true, angle:(360/5)*i+18});
   }
 
-  /* outermost ring first so the inner petals layer on top of it */
+  /* outer ring first so inner petals sit on top */
   for(let r=RINGS.length-1; r>=0; r--){
     const ring=RINGS[r];
     const t=r/(RINGS.length-1);
@@ -607,8 +583,7 @@ const petals=[];
 
     for(let i=0;i<ring.n;i++){
       const seed = r*17+i;
-      // perfectly concentric rings read as a dahlia; the jitter is what
-      // makes her look grown instead of drawn
+      // jitter, otherwise it looks like a dahlia
       const a  = (360/ring.n)*i + ring.spin + (rnd(seed)-.5)*(300/ring.n);
       const sj = 1 + (rnd(seed+3)-.5)*.28;
       const p = el('path',{
@@ -627,13 +602,12 @@ const petals=[];
     }
   }
 
-  /* every petal narrows to a point at its base, which leaves a star of
-     gaps at dead centre. This disc closes them so the stem never shows. */
+  /* covers the gap at the centre where the stem shows through */
   const core=el('circle',{r:R*.20, fill:'#43091F', opacity:'0'});
   elHead.appendChild(core);
   petals.push({node:core, core:true});
 
-  /* the furl — the tight dark swirl at the very heart of her */
+  /* tight dark swirl in the middle */
   for(let i=0;i<4;i++){
     const s=R*(.22 - i*.045);
     const c=el('path',{
@@ -660,7 +634,7 @@ const leaves=LEAF_AT.map((at,i)=>{
   return {node:g, at, side:i%2?1:-1};
 });
 
-/* ---------- draw a frame of growth ---------- */
+/* draw a frame of growth */
 const POT_Y=498, TOP_Y=176, CX=200;
 
 function render(){
@@ -671,7 +645,6 @@ function render(){
   // stem
   const headY = lerp(POT_Y-26, TOP_Y, grow);
   const bend  = lerp(0, 16, 1-thirst);
-  // stop just shy of her centre so the stem never shows through the petals
   const stemEnd = headY + R*.92*lerp(.10,1,ease(clamp(b/.70)));
   const d = `M ${CX} ${POT_Y} C ${CX-13+bend} ${lerp(POT_Y,stemEnd,.34)}, `
           + `${CX+15+bend} ${lerp(POT_Y,stemEnd,.68)}, ${CX+bend*1.4} ${stemEnd}`;
@@ -702,7 +675,6 @@ function render(){
       return;
     }
     if(p.furl){
-      // the heart of her — always tight, always dark
       const o=clamp((b-.24)/.12);
       p.node.setAttribute('opacity', o);
       p.node.setAttribute('transform',
@@ -710,7 +682,6 @@ function render(){
       return;
     }
     if(p.sepal){
-      // green tips cradling the bud, hidden once the petals cover them
       const peel = clamp((b-.46)/.30);
       const o = clamp((b-.18)/.12) * (1-peel);
       p.node.setAttribute('opacity', o*.9);
@@ -750,9 +721,6 @@ function render(){
   $('resetRow').hidden = b<.05;
 }
 
-/* ══════════════════════════════════════════════════════════════
-   PARTICLES — stars, fireflies, water, falling petals
-   ══════════════════════════════════════════════════════════════ */
 const skyC=$('sky-canvas'), fxC=$('fx-canvas');
 const sky=skyC.getContext('2d'), fx=fxC.getContext('2d');
 let W=0,H=0,DPR=1, stars=[];
@@ -775,12 +743,11 @@ resize();
 const drops=[], flies=[], fallen=[], sparks=[];
 
 function spawnDrop(){
-  // the sprinkler head's own box, so the aim stays true while the can tilts
   const s=$('spout').getBoundingClientRect();
   const x=s.left+s.width/2, y=s.top+s.height*.72;
   const soil=soilLine();
   const dy=Math.max(40, soil.y-y), vy0=1.1+Math.random()*.7, G=.30;
-  // solve for the horizontal speed that actually lands it in the pot
+  // work out the sideways speed so it lands in the pot
   const t=(-vy0+Math.sqrt(vy0*vy0+2*G*dy))/G;
   const dx=(soil.x-x)+(Math.random()-.5)*soil.w;
   drops.push({
@@ -839,7 +806,7 @@ function loop(now){
     fx.fill();
   }
 
-  /* fireflies, once she's halfway */
+  /* fireflies */
   const wantFlies = REDUCED?0:Math.round(state.bloom*16);
   while(flies.length<wantFlies) flies.push({
     x:Math.random()*W, y:H*.25+Math.random()*H*.5,
@@ -860,7 +827,7 @@ function loop(now){
     fx.beginPath(); fx.arc(f.x,f.y,R2,0,6.283); fx.fill();
   }
 
-  /* petals let go, gently, once she's full */
+  /* drop a petal now and then once shes full */
   if(state.bloom>=1 && !REDUCED && Math.random()<.006){
     const r=$('plant').getBoundingClientRect();
     fallen.push({ x:r.left+r.width/2+(Math.random()-.5)*110, y:r.top+r.height*.24,
@@ -888,7 +855,7 @@ function loop(now){
   }
   fx.globalAlpha=1;
 
-  /* the slow drift toward thirsty */
+  /* slowly gets thirsty */
   if(!pouring){
     const before=state.water;
     state.water=Math.max(.06, state.water - 0.0000085*dt*16.67);
@@ -900,9 +867,6 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 
-/* ══════════════════════════════════════════════════════════════
-   WATERING
-   ══════════════════════════════════════════════════════════════ */
 let pouring=false, pourTimer=null;
 
 const MILESTONES=[
@@ -952,7 +916,7 @@ function stopPour(){
   elWater.setAttribute('aria-pressed','false');
   clearInterval(pourTimer);
   save();
-  if(state.bloom<1) say(state.water>.8 ? "That's plenty for now. Come back soon." : "Keep going — she's not done.");
+  if(state.bloom<1) say(state.water>.8 ? "That's plenty for now. Come back soon." : "Keep going, she's not done.");
 }
 
 ['pointerdown'].forEach(ev=>elWater.addEventListener(ev,startPour));
@@ -962,7 +926,7 @@ elWater.addEventListener('keyup',  e=>{ if(e.key===' '||e.key==='Enter') stopPou
 addEventListener('blur',stopPour);
 addEventListener('pointerup',stopPour);
 
-/* ---------- touching her ---------- */
+/* touching her */
 const LINES=["you again","hi","still here","that tickles","thinking about you","one more?","careful, I'm delicate","I waited"];
 $('plant').addEventListener('click',e=>{
   const r=$('plant').getBoundingClientRect();
@@ -975,7 +939,7 @@ $('plant').addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('plant').click(); }
 });
 
-/* ---------- full bloom ---------- */
+/* full bloom */
 function celebrate(){
   const r=$('plant').getBoundingClientRect();
   const cx=r.left+r.width/2, cy=r.top+r.height*.26;
@@ -986,7 +950,7 @@ function celebrate(){
   save();
 }
 
-/* ---------- the letter ---------- */
+/* the letter */
 $('lt').textContent = LETTER.title;
 $('lbody').innerHTML = LETTER.body.map(p=>`<p></p>`).join('');
 [...$('lbody').children].forEach((p,i)=>{ p.textContent = LETTER.body[i]; });
@@ -1001,7 +965,7 @@ $('close').addEventListener('click',()=>{ letter.classList.remove('open'); $('se
 letter.addEventListener('click',e=>{ if(e.target===letter) letter.classList.remove('open'); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') letter.classList.remove('open'); });
 
-/* ---------- start over ---------- */
+/* start over */
 $('reset').addEventListener('click',()=>{
   state.bloom=0; state.water=.34; state.opened=false; hit=new Set();
   sealWrap.classList.remove('here');
@@ -1010,7 +974,7 @@ $('reset').addEventListener('click',()=>{
   whisper("again?");
 });
 
-/* ---------- returning visitor ---------- */
+/* returning visitor */
 render();
 if(state.bloom>0){
   MILESTONES.forEach(([at])=>{ if(state.bloom>=at) hit.add(at); });
