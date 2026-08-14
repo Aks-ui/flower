@@ -50,7 +50,8 @@
 }
 
 *{ box-sizing:border-box; }
-html,body{ height:100%; }
+/* svh, not vh: Safari's toolbar must never clip the water button */
+html,body{ height:100%; height:100svh; }
 body{
   margin:0;
   background:var(--night);
@@ -147,7 +148,8 @@ h1 em{ font-style:italic; color:var(--blush); }
   color:var(--blush-pale);
   text-shadow:0 2px 24px rgba(20,6,24,.8);
   opacity:0; pointer-events:none;
-  white-space:nowrap;
+  width:max-content; max-width:88vw;
+  text-wrap:balance;
 }
 .whisper.show{ animation:whisper 3.4s cubic-bezier(.2,.7,.3,1) forwards; }
 @keyframes whisper{
@@ -177,10 +179,12 @@ body.pouring .can{ transform:rotate(-46deg) translate(6px,-4px); }
 }
 /* the pot and the dock share the bottom of the screen — this keeps the
    labels legible over whatever is behind them at any stage of bloom */
+/* fixed, so it sits flush to the screen edges without adding scrollable
+   overflow the way a stretched absolute box does */
 .dock::before{
-  content:""; position:absolute; z-index:-1;
-  left:-24px; right:-24px; top:-46px; bottom:-30px;
-  background:linear-gradient(180deg,rgba(21,10,27,0) 0%,rgba(21,10,27,.62) 34%,rgba(21,10,27,.82) 100%);
+  content:""; position:fixed; z-index:-1;
+  left:0; right:0; bottom:0; height:230px;
+  background:linear-gradient(180deg,rgba(21,10,27,0) 0%,rgba(21,10,27,.62) 40%,rgba(21,10,27,.84) 100%);
   pointer-events:none;
 }
 .meters{
@@ -344,9 +348,33 @@ body.pouring .can{ transform:rotate(-46deg) translate(6px,-4px); }
     transition-duration:.01ms !important;
   }
 }
-@media (max-height:620px){
+@media (max-height:620px) and (orientation:portrait){
   h1{ font-size:clamp(20px,5vw,28px); }
-  .can{ top:6%; width:clamp(54px,13vw,74px); }
+  .can{ top:6%; }
+}
+
+/* A rotated phone has no vertical room for a stacked layout — the rose
+   would end up a sliver. Stand her beside the words instead. */
+@media (orientation:landscape) and (max-height:560px){
+  .stage{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto 1fr;
+    grid-template-areas:"garden header" "garden dock";
+    column-gap:16px; row-gap:4px;
+  }
+  header{ grid-area:header; align-self:end; }
+  .garden{ grid-area:garden; }
+  .dock{ grid-area:dock; align-self:start; gap:12px; }
+  .dock::before{ display:none; }   /* nothing overlaps now */
+  .plot{ width:min(300px,100%); }
+  .whisper{ top:2%; max-width:46vw; font-size:clamp(15px,2.2vw,20px); }
+  .can{ top:24%; }
+  h1{ font-size:clamp(18px,3.4vw,26px); }
+  .eyebrow{ margin-bottom:3px; }
+  .meters{ width:100%; }
+  .letter .paper{ max-height:88vh; padding:26px 28px 22px; }
+  .paper p{ font-size:15px; line-height:1.6; margin-bottom:11px; }
+  .sign{ font-size:26px; margin-top:16px; }
 }
 </style>
 </head>
