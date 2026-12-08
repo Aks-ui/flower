@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis"
+version = "0.1.0"
+description = "An always-listening macOS voice assistant with Claude as the brain."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.18,<3",
+    "pyyaml>=6",
+    "python-dotenv>=1",
+    "numpy>=1.26",
+    "sounddevice>=0.5",
+    "openwakeword==0.6.0",
+    "onnxruntime>=1.17",       # 1.23.x is the newest with Intel-Mac wheels; pip picks it
+    "webrtcvad-wheels>=2.0.14",
+    "faster-whisper>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+jarvis = "jarvis.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["jarvis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

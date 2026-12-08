@@ -1,0 +1,64 @@
+# Jarvis configuration. Secrets live in .env, never here.
+
+persona:
+  name: Jarvis
+  address_user_as: sir
+
+audio:
+  # Substring of the input device name (run scripts/test_mic.py --list). null = system default.
+  input_device: Brio
+  # The pipeline runs at 16 kHz (openWakeWord and Whisper both expect it).
+  sample_rate: 16000
+  # Set to the mic's native rate (e.g. 48000) if the device refuses 16 kHz; audio is resampled.
+  capture_rate: null
+  block_ms: 80            # openWakeWord wants 80 ms frames (1280 samples at 16 kHz)
+
+wake_word:
+  model: hey_jarvis
+  threshold: 0.5          # raise if it false-triggers, lower if it misses you
+
+recording:
+  max_seconds: 10
+  start_timeout_s: 4      # give up if you say nothing after the chime
+  end_silence_ms: 800     # this much silence after speech ends the recording
+  min_speech_ms: 250      # ignore clicks and coughs shorter than this
+  vad_aggressiveness: 2   # 0 (lenient) .. 3 (strict)
+  chime: true
+
+stt:
+  model: base.en
+  device: cpu
+  compute_type: int8
+  beam_size: 1
+  cpu_threads: 4
+
+brain:
+  default_model: claude-haiku-5-5
+  escalation_model: claude-sonnet-5-5
+  models:
+    claude-haiku-5-5:
+      max_tokens: 2048    # thinking counts towards this, so leave headroom
+      effort: low
+    claude-sonnet-5-5:
+      max_tokens: 4096
+      effort: medium
+      refusal_fallback: true   # server-side fallbacks: "default"
+  max_tool_rounds: 6
+  history_turns: 10
+  idle_reset_s: 180
+
+tts:
+  engine: say
+  voice: Daniel
+  rate: 185               # words per minute; null = voice default
+
+costs:
+  log_file: logs/costs.jsonl
+  # USD per million tokens. Check https://www.anthropic.com/pricing before relying on these.
+  # (Haiku 5.5 bills at 0.50 / 2.50 above 100K-token prompts; Jarvis never gets close.)
+  pricing:
+    claude-haiku-5-5: {input: 0.10, output: 0.50}
+    claude-sonnet-5-5: {input: 2.00, output: 10.00}
+    claude-sonnet-5: {input: 2.00, output: 10.00}   # possible refusal fallback
+  cache_write_multiplier: 1.25
+  cache_read_multiplier: 0.10
